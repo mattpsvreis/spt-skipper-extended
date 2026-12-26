@@ -32,6 +32,12 @@ namespace Dark.BTRLightkeeperSkipper
 
         internal static int Count => Live.Count;
 
+        /// <summary>Last STORY tab a patch saw. Used after a trader visit instead of a scene search.</summary>
+        internal static MainQuestTabView LastStoryTab;
+
+        /// <summary>Last STORY row a patch saw. Used after a trader visit instead of a scene search.</summary>
+        internal static MainQuestTaskView LastStoryRow;
+
         internal DefaultUIButton Button;
         internal Transform DialogButtons;
         internal Quest Quest;
@@ -108,33 +114,54 @@ namespace Dark.BTRLightkeeperSkipper
             }
         }
 
+        internal static void RememberStoryTab(MainQuestTabView tab)
+        {
+            if (tab != null)
+            {
+                LastStoryTab = tab;
+            }
+        }
+
+        internal static void RememberStoryRow(MainQuestTaskView row)
+        {
+            if (row == null)
+            {
+                return;
+            }
+
+            LastStoryRow = row;
+            try
+            {
+                RememberStoryTab(row.GetComponentInParent<MainQuestTabView>(true));
+            }
+            catch
+            {
+            }
+        }
+
         internal static bool StoryTabVisible()
         {
-            foreach (MainQuestTabView tab in Object.FindObjectsOfType<MainQuestTabView>())
-            {
-                if (tab != null && tab.isActiveAndEnabled)
-                {
-                    return true;
-                }
-            }
-
-            foreach (MainQuestTaskView row in Object.FindObjectsOfType<MainQuestTaskView>())
-            {
-                if (row != null && row.isActiveAndEnabled)
-                {
-                    return true;
-                }
-            }
-
-            return false;
+            return IsActive(LastStoryTab) || IsActive(LastStoryRow);
         }
 
         internal static void AttachVisible()
         {
+            if (IsActive(LastStoryTab))
+            {
+                StoryRows.AttachTree(LastStoryTab);
+                return;
+            }
+
+            if (IsActive(LastStoryRow))
+            {
+                StoryRows.Attach(LastStoryRow);
+            }
+
             foreach (MainQuestTabView tab in Object.FindObjectsOfType<MainQuestTabView>())
             {
                 if (tab != null && tab.isActiveAndEnabled)
                 {
+                    RememberStoryTab(tab);
                     StoryRows.AttachTree(tab);
                 }
             }
@@ -143,8 +170,21 @@ namespace Dark.BTRLightkeeperSkipper
             {
                 if (row != null && row.isActiveAndEnabled)
                 {
+                    RememberStoryRow(row);
                     StoryRows.Attach(row);
                 }
+            }
+        }
+
+        private static bool IsActive(Behaviour view)
+        {
+            try
+            {
+                return view != null && view.isActiveAndEnabled;
+            }
+            catch
+            {
+                return false;
             }
         }
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.1
+
+- After leaving a trader's 3D scene, the STORY tab is no longer searched for with `FindObjectsOfType` every frame. That search ran until the STORY tab was opened and could drop the hideout and raids to a handful of FPS.
+
 ## 2.0.0
 
 SPT 5.0 upgrade, renamed to **Skipper - Extended**. This build is for SPT 5.0.x only (EFT 1.3.5 / Unity 6 / IL2CPP / BepInEx 6). It is not compatible with SPT 4.x.

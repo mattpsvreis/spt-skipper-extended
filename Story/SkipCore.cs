@@ -302,7 +302,8 @@ namespace Dark.BTRLightkeeperSkipper
 
         /// <summary>
         /// Watch the trader-visit narrate raid. After it ends, attach SKIP buttons once
-        /// the STORY tab is on screen. This is a leave-visit check, not a repeating scan.
+        /// the STORY tab is on screen. Visibility is taken from the last tab and row the
+        /// story patches already saw, so this check does not search the scene.
         /// </summary>
         internal static void WatchVisit()
         {

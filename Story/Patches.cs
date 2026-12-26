@@ -12,6 +12,7 @@ namespace Dark.BTRLightkeeperSkipper
     {
         internal static void Attach(MainQuestTaskView row)
         {
+            SkipButton.RememberStoryRow(row);
             if (!Plugin.ModEnabled.Value || row == null)
             {
                 return;
@@ -44,6 +45,15 @@ namespace Dark.BTRLightkeeperSkipper
             if (root == null)
             {
                 return;
+            }
+
+            if (root is MainQuestTabView tab)
+            {
+                SkipButton.RememberStoryTab(tab);
+            }
+            else if (root is MainQuestTaskView storyRow)
+            {
+                SkipButton.RememberStoryRow(storyRow);
             }
 
             foreach (MainQuestTaskView row in root.GetComponentsInChildren<MainQuestTaskView>(true))
@@ -180,6 +190,7 @@ namespace Dark.BTRLightkeeperSkipper
         [PatchPostfix]
         private static void PatchPostfix(MainQuestTabView __instance)
         {
+            SkipButton.RememberStoryTab(__instance);
             StoryRows.AttachTree(__instance);
         }
     }
@@ -194,6 +205,7 @@ namespace Dark.BTRLightkeeperSkipper
         [PatchPostfix]
         private static void PatchPostfix(MainQuestTabView __instance)
         {
+            SkipButton.RememberStoryTab(__instance);
             StoryRows.AttachTree(__instance);
         }
     }
