@@ -8,7 +8,7 @@ namespace Dark.BTRLightkeeperSkipper.Server;
 
 public record ModMetadata : IModMetadata
 {
-    public string ModGuid { get; init; } = "com.dark.skipperextended.server";
+    public string ModGuid { get; init; } = "com.dark.skipperextended";
     public string Name { get; init; } = "Skipper - Extended";
     public string Author { get; init; } = "Dark";
     public List<string>? Contributors { get; init; } = ["Kaz", "Terkoiz"];
