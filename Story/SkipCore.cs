@@ -49,14 +49,15 @@ namespace Dark.BTRLightkeeperSkipper
         /// </summary>
         internal static Condition MatchCondition(Quest quest, Condition cond)
         {
-            if (quest?.ProgressCheckers == null || cond == null)
+            var checkers = quest?.ProgressCheckers;
+            if (checkers == null || cond == null)
             {
                 return null;
             }
 
             try
             {
-                if (quest.ProgressCheckers.ContainsKey(cond))
+                if (checkers.ContainsKey(cond))
                 {
                     return cond;
                 }
@@ -68,7 +69,7 @@ namespace Dark.BTRLightkeeperSkipper
             try
             {
                 string id = cond.id.ToString();
-                foreach (var pair in quest.ProgressCheckers)
+                foreach (var pair in checkers)
                 {
                     Condition key = pair.Key;
                     if (key != null && key.id.ToString() == id)
@@ -161,12 +162,14 @@ namespace Dark.BTRLightkeeperSkipper
             {
                 return;
             }
-            if (cond.ChildConditions != null)
+            var conditions = cond.ChildConditions;
+            if (conditions != null)
             {
-                var children = new List<Condition>();
-                for (int i = 0; i < cond.ChildConditions.Count; i++)
+                // Snapshot the children before recursion can update quest progress.
+                var children = new Condition[conditions.Count];
+                for (int i = 0; i < children.Length; i++)
                 {
-                    children.Add(cond.ChildConditions[i]);
+                    children[i] = conditions[i];
                 }
                 foreach (Condition child in children)
                 {
@@ -177,7 +180,8 @@ namespace Dark.BTRLightkeeperSkipper
                 }
             }
             Condition owned = MatchCondition(quest, cond);
-            if (owned == null || quest.ProgressCheckers == null || !quest.ProgressCheckers.TryGetValue(owned, out ConditionProgressChecker checker) || checker == null)
+            var checkers = quest?.ProgressCheckers;
+            if (owned == null || checkers == null || !checkers.TryGetValue(owned, out ConditionProgressChecker checker) || checker == null)
             {
                 warn?.Invoke("objective " + cond.id + " of quest " + quest.Id + " has no progress checker, left as it is");
                 return;
@@ -189,11 +193,12 @@ namespace Dark.BTRLightkeeperSkipper
             double target = TargetValue(owned);
             checker.SetCurrentValueGetter(_ => target);
             setCounter?.Invoke(quest, owned, target);
-            if (!owned.IsNecessary && quest.CompletedConditions != null && !quest.CompletedConditions.Contains(owned))
+            var completed = owned.IsNecessary ? null : quest.CompletedConditions;
+            if (completed != null && !completed.Contains(owned))
             {
                 // The game only lists required objectives as completed, but some story steps hide their
                 // next objective until an optional sub-objective is listed there.
-                quest.CompletedConditions.Add(owned);
+                completed.Add(owned);
             }
             count++;
         }

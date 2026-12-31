@@ -25,7 +25,7 @@ namespace Dark.BTRLightkeeperSkipper
     {
         public const string PluginGuid = "com.dark.skipperextended";
         public const string PluginName = "Skipper - Extended";
-        public const string PluginVersion = "2.0.2";
+        public const string PluginVersion = "2.1.0";
 
         internal const string SkipButtonName = "BTRLightkeeperSkipper_SkipButton";
         internal const string FinishButtonName = "BTRLightkeeperSkipper_FinishButton";

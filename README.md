@@ -9,6 +9,8 @@ This build is for SPT 5.0.x only (EFT 1.3.5 / Unity 6 / IL2CPP / BepInEx 6). It 
 
 A skip can't be undone. STORY tab buttons don't appear in raid, on chapters that are over, or on objectives that are already done.
 
+**New in 2.1.0** — Quest and STORY screens do less work when refreshing SKIP buttons. Update both the client and server folders.
+
 ## Requirements
 
 - SPT **5.0.x**

@@ -88,7 +88,8 @@ namespace Dark.BTRLightkeeperSkipper
 
         private static bool AnyActiveChild(Transform t)
         {
-            for (int i = 0; i < t.childCount; i++)
+            int childCount = t.childCount;
+            for (int i = 0; i < childCount; i++)
             {
                 if (t.GetChild(i).gameObject.activeSelf)
                 {

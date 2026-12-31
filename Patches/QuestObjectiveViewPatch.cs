@@ -51,22 +51,17 @@ namespace Dark.BTRLightkeeperSkipper.Patches
                 return;
             }
 
-            var alreadyHasSkip = false;
-            for (var i = 0; i < __instance.transform.childCount; i++)
+            var row = __instance.transform;
+            var childCount = row.childCount;
+            for (var i = 0; i < childCount; i++)
             {
-                if (__instance.transform.GetChild(i).name == Plugin.SkipButtonName)
+                if (row.GetChild(i).name == Plugin.SkipButtonName)
                 {
-                    alreadyHasSkip = true;
-                    break;
+                    return;
                 }
             }
 
-            if (alreadyHasSkip)
-            {
-                return;
-            }
-
-            var template = QuestSkipService.ResolveButtonTemplate(null, __instance.transform);
+            var template = QuestSkipService.ResolveButtonTemplate(null, row);
             if (template == null)
             {
                 Plugin.Logger.LogWarning(
@@ -74,13 +69,14 @@ namespace Dark.BTRLightkeeperSkipper.Patches
                 return;
             }
 
-            LastSeenObjectivesBlock = __instance.transform.parent != null
-                ? __instance.transform.parent.gameObject
+            var parent = row.parent;
+            LastSeenObjectivesBlock = parent != null
+                ? parent.gameObject
                 : __instance.gameObject;
 
             var skipButton = QuestSkipService.CreateButton(
                 template,
-                __instance.transform,
+                row,
                 Plugin.SkipButtonName,
                 "SKIP");
 

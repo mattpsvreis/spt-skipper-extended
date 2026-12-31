@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.0 - 2026-12-31
+
+- Reuse objective rows, child counts and progress checkers while looking for existing buttons and open objectives.
+
 ## 2.0.2
 
 - Holding the display hotkey no longer searches the whole scene for the STORY tab. That search ran on every CTRL press while the STORY tab was closed, which hitched the menu and raids.
