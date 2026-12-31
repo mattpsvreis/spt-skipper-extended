@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.2
+
+- Holding the display hotkey no longer searches the whole scene for the STORY tab. That search ran on every CTRL press while the STORY tab was closed, which hitched the menu and raids.
+- The display hotkey is ignored in a real raid.
+
 ## 2.0.1
 
 - After leaving a trader's 3D scene, the STORY tab is no longer searched for with `FindObjectsOfType` every frame. That search ran until the STORY tab was opened and could drop the hideout and raids to a handful of FPS.

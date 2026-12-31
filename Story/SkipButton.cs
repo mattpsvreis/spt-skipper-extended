@@ -156,24 +156,6 @@ namespace Dark.BTRLightkeeperSkipper
             {
                 StoryRows.Attach(LastStoryRow);
             }
-
-            foreach (MainQuestTabView tab in Object.FindObjectsOfType<MainQuestTabView>())
-            {
-                if (tab != null && tab.isActiveAndEnabled)
-                {
-                    RememberStoryTab(tab);
-                    StoryRows.AttachTree(tab);
-                }
-            }
-
-            foreach (MainQuestTaskView row in Object.FindObjectsOfType<MainQuestTaskView>())
-            {
-                if (row != null && row.isActiveAndEnabled)
-                {
-                    RememberStoryRow(row);
-                    StoryRows.Attach(row);
-                }
-            }
         }
 
         private static bool IsActive(Behaviour view)

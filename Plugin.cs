@@ -25,7 +25,7 @@ namespace Dark.BTRLightkeeperSkipper
     {
         public const string PluginGuid = "com.dark.skipperextended";
         public const string PluginName = "Skipper - Extended";
-        public const string PluginVersion = "2.0.1";
+        public const string PluginVersion = "2.0.2";
 
         internal const string SkipButtonName = "BTRLightkeeperSkipper_SkipButton";
         internal const string FinishButtonName = "BTRLightkeeperSkipper_FinishButton";
@@ -108,14 +108,24 @@ namespace Dark.BTRLightkeeperSkipper
                 return;
             }
 
+            // Display hotkey is menu-only. CTRL is used in raid, and skip UI is not on screen there.
+            if (Raid.Now)
+            {
+                Held = false;
+                return;
+            }
+
             Raid.WatchVisit();
 
             KeyboardShortcut hk = DisplayHotkey.Value;
             if (!Held && hk.IsDown())
             {
                 Held = true;
-                SkipButton.AttachVisible();
-                SkipButton.RefreshAll();
+                if (SkipButton.StoryTabVisible())
+                {
+                    SkipButton.AttachVisible();
+                    SkipButton.RefreshAll();
+                }
                 ChangeButtonVisibility(true);
             }
             else if (Held && (hk.IsUp() || !Input.GetKey(hk.MainKey)))
